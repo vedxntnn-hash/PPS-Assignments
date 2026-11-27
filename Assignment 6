@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+unsigned long long factorialIterative(int n)
+{
+    unsigned long long fact = 1;
+
+    for (int i = 1; i <= n; i++) {
+        fact *= i;
+    }
+
+    return fact;
+}
+
+unsigned long long factorialRecursive(int n)
+{
+    if (n <= 1) {
+        return 1;
+    }
+
+    return (unsigned long long)n * factorialRecursive(n - 1);
+}
+
+int main(void)
+{
+    int number;
+
+    printf("Enter a non-negative integer (0 to 20): ");
+    if (scanf("%d", &number) != 1 || number < 0 || number > 20) {
+        printf("Please enter an integer from 0 to 20.\n");
+        return 1;
+    }
+
+    printf("Factorial using iteration = %llu\n",
+           factorialIterative(number));
+    printf("Factorial using recursion = %llu\n",
+           factorialRecursive(number));
+
+    return 0;
+}
