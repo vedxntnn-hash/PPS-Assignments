@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    // Pre-defined credentials for demonstration
+    char correct_user[] = "student@gmail.com";
+    char correct_pass[] = "password123";
+    char input_user[50];
+    char input_pass[50];
+
+    printf("--- Gmail Login ---\n");
+
+    // Step 3 & 4: Input username
+    printf("Enter email address: ");
+    scanf("%s", input_user);
+
+    // Step 5 & 6: Input password
+    printf("Enter password: ");
+    scanf("%s", input_pass);
+
+    // Step 7: Check if credentials are valid
+    if (strcmp(input_user, correct_user) == 0 && strcmp(input_pass, correct_pass) == 0) {
+        printf("\nLogin Successful! Displaying Gmail Inbox...\n");
+    } else {
+        printf("\nError: Invalid credentials. Please re-enter details.\n");
+    }
+
+    return 0;
+}
